@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SangamSkim - Under-Boat Microplastic Collector for the Ganga River</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2d7a3e;
+      --primary-dark: #1f5a2d;
+      --primary-light: #4a9b5c;
+      --primary-lighter: #7bb88a;
+      --primary-pale: #e8f5ed;
+      --text-dark: #1a2e1f;
+      --text-medium: #3d5245;
+      --text-light: #5f7568;
+      --white: #ffffff;
+      --off-white: #f9fbf9;
+      --accent-gold: #d4af37;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--off-white);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      padding: 1.5rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      font-size: 2.5rem;
+    }
+
+    .logo-text h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: var(--white);
+      padding: 4rem 2rem 5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero .tagline {
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 1rem;
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Problem Section */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .problem-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-left: 4px solid var(--primary);
+    }
+
+    .problem-card h3 {
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .problem-card p {
+      color: var(--text-medium);
+      line-height: 1.7;
+    }
+
+    /* Solution Section */
+    .solution-section {
+      background: var(--primary-pale);
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .solution-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .solution-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .solution-card h3 {
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .solution-card p {
+      color: var(--text-medium);
+      line-height: 1.7;
+    }
+
+    /* Features Section */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1.5rem;
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .feature-number {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .feature-content h3 {
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-content p {
+      color: var(--text-medium);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Business Model */
+    .business-section {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+    }
+
+    .business-section .section-title,
+    .business-section .section-subtitle {
+      color: var(--white);
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .business-card {
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .business-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .business-card p {
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+
+    /* Technical Specs */
+    .specs-table {
+      width: 100%;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-top: 2rem;
+    }
+
+    .specs-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .specs-table th {
+      background: var(--primary);
+      color: var(--white);
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .specs-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #e8f0eb;
+      color: var(--text-medium);
+    }
+
+    .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .specs-table tr:hover {
+      background: var(--primary-pale);
+    }
+
+    /* Impact Section */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .impact-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .impact-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .impact-card h3 {
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-card p {
+      color: var(--text-medium);
+      line-height: 1.6;
+    }
+
+    /* Roadmap */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .roadmap-item {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-top: 4px solid var(--primary);
+    }
+
+    .roadmap-phase {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .roadmap-item h3 {
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .roadmap-item p {
+      color: var(--text-medium);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--primary-lighter);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        justify-content: center;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .hero .tagline {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">🌊</div>
+        <div class="logo-text">
+          <h1>SangamSkim</h1>
+          <p>Under-Boat Microplastic Collector</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#business">Business Model</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Every Tourist Boat Becomes a River Cleaner</h2>
+      <p class="tagline">Zero-Emission Microplastic Collection for the Ganga River</p>
+      <p class="hero-description">
+        SangamSkim is a low-cost, clip-on microplastic collector designed specifically for wooden tourist rowboats operating at the sacred Sangam confluence in Prayagraj. 
+        Filtering the Ganga River with zero extra fuel and zero electricity, it transforms everyday boat tours into active environmental cleanup missions.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://cindyqqtam-dotcom.github.io/sangamskim-simulator/" class="btn btn-primary">Try Live Simulator</a>
+        <a href="https://cindyqqtam-dotcom.github.io/sangamskim/" class="btn btn-secondary">View Full Technical Report</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-value">&lt; 5 mm</div>
+        <div class="stat-label">Microplastics Targeted</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">0 W</div>
+        <div class="stat-label">No Fuel or Electricity</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">&lt; 60 sec</div>
+        <div class="stat-label">Tool-Free Filter Swap</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">$18–$30</div>
+        <div class="stat-label">DIY Prototype Cost</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problem Section -->
+  <section id="problem">
+    <h2 class="section-title">The Microplastic Crisis at the Sangam</h2>
+    <p class="section-subtitle">
+      The Ganga River at Prayagraj faces severe microplastic contamination from urban runoff, industrial effluents, and mass cultural gatherings. 
+      Traditional cleanup solutions cannot reach this delicate ecosystem.
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>🔬 Severe Contamination</h3>
+        <p>
+          Pre-monsoon measurements show 185 ± 25 particles per liter of water. Post-monsoon urban runoff spikes this to 275 ± 30 particles per liter. 
+          Riverbed sediments contain up to 1,200 ± 200 particles per kilogram.
+        </p>
+      </div>
+      <div class="problem-card">
+        <h3>🚣 Inadequate Solutions</h3>
+        <p>
+          Existing microplastic collectors like Suzuki's outboard filters require 100–140 HP engines. Seabin systems need 500W pumps and fixed dock installations. 
+          None can operate on manual wooden rowboats common at the Sangam.
+        </p>
+      </div>
+      <div class="problem-card">
+        <h3>🌊 Complex River Dynamics</h3>
+        <p>
+          High monsoon silt loads (hundreds to &gt;1,000 mg/L), organic biofouling (BOD exceeding 3.0–5.0 mg/L), and floating debris create challenging operating conditions. 
+          Traditional filters clog rapidly and increase rowing drag.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Section -->
+  <section id="solution" class="solution-section">
+    <h2 class="section-title">The SangamSkim Solution</h2>
+    <p class="section-subtitle">
+      A revolutionary two-stage filtration system engineered for real wooden boats and muddy river water, 
+      combining smart engineering with local economic incentives.
+    </p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <div class="solution-icon">⚙️</div>
+        <h3>Two-Stage Filtration</h3>
+        <p>
+          <strong>Stage 1:</strong> 5 mm coarse guard deflects large debris (flowers, bags, weeds) using an angled stainless grate.<br>
+          <strong>Stage 2:</strong> 500 µm removable inner cartridge captures fine microplastics (PE, PP, PS polymers).
+        </p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🔄</div>
+        <h3>Spring-Loaded Bypass</h3>
+        <p>
+          Inspired by Suzuki's cooling safety valve, the bypass flap automatically opens when clogging reaches 65%, preventing drag spikes and ensuring effortless rowing even in heavy silt conditions.
+        </p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🔧</div>
+        <h3>Quick-Release Design</h3>
+        <p>
+          Padded C-clamp attaches to wooden boat rails without drilling. One pin flips the entire unit up for shallow bank navigation. 
+          Filter cartridges swap tool-free in under 60 seconds.
+        </p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">📱</div>
+        <h3>QR Accountability System</h3>
+        <p>
+          Waterproof QR badges on boat canopies let tourists scan live catch statistics and see which CSR sponsor funded the boat, creating transparent impact tracking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <h2 class="section-title">Technical Innovation</h2>
+    <p class="section-subtitle">
+      Six engineered components working in harmony to deliver zero-emission microplastic collection.
+    </p>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-number">1</div>
+        <div class="feature-content">
+          <h3>Quick-Release Clamp & Hinge</h3>
+          <p>Padded C-clamp fits wooden boat rails or small motors without drilling. Single pin flips the unit up over shallow sandy banks.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">2</div>
+        <div class="feature-content">
+          <h3>Streamlined Hydrodynamic Shell</h3>
+          <p>25 × 12 cm intake, 45 cm length, tapered exit diffuser keeps rowing drag minimal. Dry weight target: under 2.0 kg.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">3</div>
+        <div class="feature-content">
+          <h3>5 mm Coarse Debris Guard</h3>
+          <p>Angled 45° stainless grate deflects marigold flowers, plastic bags, and weeds downward so fine mesh stays clear.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">4</div>
+        <div class="feature-content">
+          <h3>500 µm Swappable Cartridge</h3>
+          <p>Dual-layer cassette (1 mm support + 500 µm stainless mesh) with top pull handle for tool-free swaps in under 60 seconds.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">5</div>
+        <div class="feature-content">
+          <h3>Spring-Loaded Bypass Flap</h3>
+          <p>Automatically pops open when clogged so rowing never feels heavy. Prevents engine overheating and drag spikes.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">6</div>
+        <div class="feature-content">
+          <h3>Waterproof QR Eco-Boat Badge</h3>
+          <p>Clips onto boat canopy rail so tourists scan live catch stats and see which CSR sponsor funded the boat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Model Section -->
+  <section id="business" class="business-section">
+    <h2 class="section-title">Sustainable Business Model</h2>
+    <p class="section-subtitle">
+      Sponsored by Companies. Carried by Boatmen. Shared by Tourists.<br>
+      A three-stakeholder ecosystem that makes river cleanup economically viable.
+    </p>
+    <div class="business-grid">
+      <div class="business-card">
+        <h3>🏢 Corporate Sponsorship</h3>
+        <p>
+          India's Companies Act 2013 mandates 2% of net profit for CSR spending—Ganga cleanup explicitly qualifies. 
+          Companies sponsor fleets of 10–25 boats annually, receiving logo visibility and verified cleanup reports.
+        </p>
+      </div>
+      <div class="business-card">
+        <h3>🚣 Local Boatmen Partnership</h3>
+        <p>
+          Tourist fares at Sangam are fixed (₹60–₹150 regulated), so boatmen never pay to buy SangamSkim. 
+          We mount it free and pay eco-stipends each time they hand in a full filter at the dock kiosk.
+        </p>
+      </div>
+      <div class="business-card">
+        <h3>📱 Tourist Engagement</h3>
+        <p>
+          Tourists pay nothing extra. They see the canopy badge, scan QR codes, check today's live catch, and share it—giving corporate sponsors authentic publicity that keeps funding flowing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Specs -->
+  <section>
+    <h2 class="section-title">Performance Specifications</h2>
+    <div class="specs-table">
+      <table>
+        <tr>
+          <th>Metric</th>
+          <th>SangamSkim</th>
+          <th>Suzuki Marine MPC</th>
+          <th>Seabin V5</th>
+        </tr>
+        <tr>
+          <td><strong>Works on wooden rowboats</strong></td>
+          <td>✅ Yes (clip-on)</td>
+          <td>❌ No (100–140 HP required)</td>
+          <td>❌ No (fixed dock)</td>
+        </tr>
+        <tr>
+          <td><strong>Power requirement</strong></td>
+          <td>✅ 0 W (passive)</td>
+          <td>✅ No extra power</td>
+          <td>❌ 500 W pump</td>
+        </tr>
+        <tr>
+          <td><strong>Smallest particle</strong></td>
+          <td>500 µm target</td>
+          <td>&lt; 5 mm</td>
+          <td>2 mm (0.5 mm optical)</td>
+        </tr>
+        <tr>
+          <td><strong>Mobile river routes</strong></td>
+          <td>✅ Yes (daily Sangam)</td>
+          <td>✅ Yes</td>
+          <td>❌ No (1 dock)</td>
+        </tr>
+        <tr>
+          <td><strong>Typical price</strong></td>
+          <td>~$18–$30 DIY</td>
+          <td>In engine ($10–$13)</td>
+          <td>~$4k–$5k</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-clog bypass</strong></td>
+          <td>✅ Yes (spring flap)</td>
+          <td>✅ Yes (engine safety)</td>
+          <td>❌ No</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section id="impact">
+    <h2 class="section-title">Measurable Environmental Impact</h2>
+    <p class="section-subtitle">
+      Every boat trip becomes a verified microplastic removal mission with transparent QR tracking.
+    </p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-icon">💧</div>
+        <h3>16,714 Liters</h3>
+        <p>Water filtered per 30-minute boat trip at 2 knots speed</p>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🔬</div>
+        <h3>2.5 Million</h3>
+        <p>Microplastic particles estimated caught per trip (~55% retention)</p>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">⚡</div>
+        <h3>8.0 N</h3>
+        <p>Rowing drag force (0.82 kgf)—equivalent to pulling a water bottle</p>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🌍</div>
+        <h3>33,429 L/hr</h3>
+        <p>Filtration throughput—exceeds Seabin V5's 25,000 L/hr at zero power</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section>
+    <h2 class="section-title">Three-Phase Implementation Roadmap</h2>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-phase">Phase 1 • Months 1–9</div>
+        <h3>10-Boat Safety Pilot</h3>
+        <p>
+          Partner with local university and Boatmen Association. Prove low drag, shallow-bank lift safety, and Mela Authority clearance. 
+          Conduct physical tub and luggage-scale testing to validate engineering estimates.
+        </p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-phase">Phase 2 • Years 1–2</div>
+        <h3>Sponsored Eco-Boat Subscriptions</h3>
+        <p>
+          Sell annual CSR fleet packages with co-branded canopy badges, dockside swap kiosk, and quarterly verified microplastic reports. 
+          Establish QR + weigh-in accountability system to prevent illegal dumping.
+        </p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-phase">Phase 3 • Years 3+</div>
+        <h3>Scale to India's Sacred River Cities</h3>
+        <p>
+          Expand to Varanasi, Haridwar, Rishikesh, Kolkata & tourist lakes (Nainital, Dal, Umiam) via Namami Gange + municipal tenders. 
+          Target 100+ boat fleets across multiple river systems.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://cindyqqtam-dotcom.github.io/sangamskim-simulator/">Live Simulator</a>
+        <a href="https://cindyqqtam-dotcom.github.io/sangamskim/">Technical Report</a>
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#business">Business Model</a>
+      </div>
+      <div class="footer-bottom">
+        <p><strong>SangamSkim v1.0</strong> — Conrad Challenge Student Concept</p>
+        <p>Published data cites Cole et al. (2011), Shukla (2025), and Singh et al. (2025)</p>
+        <p>Simulator flow/drag values are first-order estimates pending physical tank testing</p>
+        <p style="margin-top: 1rem;">© 2026 SangamSkim Project | Ganga River Conservation Initiative</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
